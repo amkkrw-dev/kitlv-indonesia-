@@ -1,49 +1,33 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KITLV Indonesia - Arsip Foto Leiden</title><style>*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fdf8ee;color:#222;padding:0 0 60px}header{background:#7a2e2e;color:#fff;padding:18px 14px;position:sticky;top:0;z-index:99}header h1{margin:0;font-size:22px;line-height:1.2}header p{margin:6px 0 0;font-size:13px;opacity:.9}.wrap{max-width:800px;margin:auto;padding:12px}.card{background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}.card img{width:100%;border-radius:10px;display:block;background:#ddd}input{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}.filter{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}.filter button{padding:9px 13px;border-radius:20px;border:1px solid #7a2e2e;background:#fff;color:#7a2e2e;font-size:14px}.filter button.active{background:#7a2e2e;color:#fff}.tag{display:inline-block;background:#fff3cd;border-radius:8px;padding:3px 8px;font-size:12px;margin:2px 2px 0 0}.judul{font-size:18px;font-weight:700;margin:10px 0 4px;line-height:1.3}.sub{font-size:13px;color:#666;line-height:1.5}.btn{display:inline-block;margin-top:10px;background:#7a2e2e;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700}footer{font-size:12px;color:#888;text-align:center;padding:20px}</style></head><body>
-<header><h1>📸 KITLV Indonesia</h1><p>Arsip Foto Nusantara - Universitas Leiden<br>Versi Indonesia, Ramah HP • Sumber: Leiden University Libraries</p></header>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Peta Kuno Indonesia - Versi HP</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fdf8ee}header{background:#1a5a3a;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:999}header h1{margin:0;font-size:19px}header p{margin:4px 0 0;font-size:12px;opacity:.9}#map{height:58vh;width:100%}.wrap{padding:12px}.card{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}input[type=range]{width:100%}input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btns button{padding:10px 14px;border-radius:20px;border:1px solid #1a5a3a;background:#fff;color:#1a5a3a;font-weight:700;font-size:14px}.btns button.active{background:#1a5a3a;color:#fff}.btn{display:block;text-align:center;background:#1a5a3a;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:10px}.kecil{font-size:13px;color:#666;line-height:1.5}</style></head><body>
+<header><h1>🗺️ Peta Kuno Indonesia</h1><p>Versi HP - Indonesia • Sumber: OldMapsOnline.org • Tahun 1850</p></header>
+<div id="map"></div>
 <div class="wrap">
-<div class="card"><b>🔍 Cari Foto</b><br><br><input id="cari" oninput="filter()" placeholder="Cari: Karawang, Ternate, gamelan, keluarga..."></div>
-<div class="filter" id="filterBtn">
-<button class="active" onclick="setFilter('semua',this)">Semua</button>
-<button onclick="setFilter('Aceh',this)">Aceh</button>
-<button onclick="setFilter('Jawa',this)">Jawa</button>
-<button onclick="setFilter('Maluku',this)">Maluku</button>
-<button onclick="setFilter('Sumatera',this)">Sumatera</button>
-<button onclick="setFilter('Sulawesi',this)">Sulawesi</button>
-<button onclick="setFilter('Lainnya',this)">Lainnya</button>
+<div class="card"><b>📍 Lompat ke Daerah</b><div class="btns">
+<button onclick="go(-6.32,107.30,11,this)">Karawang</button>
+<button onclick="go(-6.20,106.84,11,this)">Jakarta</button>
+<button onclick="go(-6.73,108.55,11,this)">Cirebon</button>
+<button onclick="go(-6.91,107.60,11,this)">Bandung</button>
+<button onclick="go(-7.79,110.36,10,this)">Yogyakarta</button>
+<button onclick="go(-7.25,112.75,11,this)">Surabaya</button>
+<button onclick="go(5.55,95.32,11,this)">Banda Aceh</button>
+<button onclick="go(-3.9,119,6,this)">Semua Indonesia</button>
+</div></div>
+<div class="card"><b>📅 Tahun Peta: <span id="thnTxt">1850</span></b><br><input type="range" min="1500" max="1950" step="10" value="1850" oninput="gantiTahun(this.value)"><div class="kecil">Geser buat ganti tahun. Nanti pas klik tombol di bawah, peta kuno sesuai tahun itu yang kebuka di OldMapsOnline.</div><input type="text" id="cari" placeholder="Cari tempat: misal Cilamaya, Karawang..." style="margin-top:10px;"><a class="btn" id="linkOld" href="https://www.oldmapsonline.org/en/Indonesia#position=3.906/-2.53/118&year=1850" target="_blank">Buka Peta Kuno Asli di OldMapsOnline ↗</a><p class="kecil">Di situs asli, kamu bisa lihat peta kuno yang ditumpuk di atas peta modern, bisa digeser-geser transparansinya.</p></div>
+<div class="card"><b>🗺️ Daftar Peta Kuno Indonesia yang Populer</b><p class="kecil">Klik untuk langsung ke arsip aslinya:</p>
+<a class="btn" style="background:#fff;color:#1a5a3a;border:1px solid #1a5a3a;" href="https://www.oldmapsonline.org/en/Indonesia#position=-6.32/107.30/11&year=1850" target="_blank">1. Karawang & Sekitarnya - Tahun 1850 ↗</a>
+<a class="btn" style="background:#fff;color:#1a5a3a;border:1px solid #1a5a3a;" href="https://www.oldmapsonline.org/en/Indonesia#position=-6.20/106.84/11&year=1800" target="_blank">2. Batavia (Jakarta) - Tahun 1800 ↗</a>
+<a class="btn" style="background:#fff;color:#1a5a3a;border:1px solid #1a5a3a;" href="https://www.oldmapsonline.org/en/Indonesia#position=-7.79/110.36/10&year=1900" target="_blank">3. Yogyakarta - Tahun 1900 ↗</a>
+<a class="btn" style="background:#fff;color:#1a5a3a;border:1px solid #1a5a3a;" href="https://www.oldmapsonline.org/en/Indonesia#position=5.55/95.32/11&year=1870" target="_blank">4. Aceh - Tahun 1870 ↗</a>
 </div>
-<div id="info" style="font-size:13px;color:#666;"></div>
-<div id="list"></div>
-<footer>Sumber foto: digitalcollections.universiteitleiden.nl • Status: Domain Publik, sebutkan Leiden University Libraries sebagai sumber.<br>Dibuat ulang dalam Bahasa Indonesia untuk kemudahan membaca di HP.</footer>
+<div class="card kecil">Cara pakai: Geser peta di atas pakai jari, cubit buat zoom. Kalau mau lihat peta kuno-nya, klik tombol hijau, nanti kebuka situs OldMapsOnline tapi posisi + tahunnya udah pas sama yang kamu pilih di sini.<br><br>Sumber data peta modern: © OpenStreetMap • Data peta kuno: OldMapsOnline / Perpustakaan mitra</div>
 </div>
 <script>
-const data=[
-{id:932723,judul:"Lhokseumawe, Aceh Utara",asli:"Lhokseumawe",daerah:"Aceh",thn:"Sekitar 1920",ket:"Foto kota Lhokseumawe, Aceh Utara zaman dulu.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:932723"},
-{id:770033,judul:"Benteng Nassau di Banda Neira",asli:"Fort Nassau te Bandanaira",daerah:"Maluku",thn:"Sekitar 1920",ket:"Benteng Nassau di Banda Neira, Maluku Tengah.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:770033"},
-{id:919944,judul:"Pengawal Kehormatan Sultan Ternate",asli:"Erewacht van de sultan van Ternate",daerah:"Maluku",thn:"1903",ket:"Pasukan pengawal kehormatan Sultan Ternate.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:919944"},
-{id:908510,judul:"Ruang Gamelan di Keraton Surakarta",asli:"De gamelanzaal in de kraton van Soerakarta",daerah:"Jawa",thn:"Sekitar 1915",ket:"Ruang gamelan di dalam Keraton Surakarta.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:908510"},
-{id:896552,judul:"Keluarga di Minahasa",asli:"Familie in de Minahasa",daerah:"Sulawesi",thn:"Sekitar 1900",ket:"Potret keluarga di Minahasa, Sulawesi Utara.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:896552"},
-{id:920613,judul:"Perempuan Indo-Eropa di Cirebon",asli:"Indo-Europese vrouw te Cheribon",daerah:"Jawa",thn:"Sekitar 1910",ket:"Potret perempuan Indo-Eropa di Cirebon, Jawa Barat.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:920613"},
-{id:897785,judul:"Kampung Pabrik Tapioka di Kediri",asli:"Fabriekskampong op de Tapioca- en vezelonderneming Bendoredjo bij Kediri",daerah:"Jawa",thn:"Sekitar 1915",ket:"Kampung pekerja pabrik tapioka dan serat di Bendoredjo, Kediri.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:897785"},
-{id:693995,judul:"Candi Singosari dekat Malang",asli:"De torentempel van tjandi Singosari nabij Malang",daerah:"Jawa",thn:"Sekitar 1895",ket:"Candi Singosari di dekat Malang, Jawa Timur.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:693995"},
-{id:763238,judul:"Merapi dan Merbabu dari Klaten",asli:"De Merapi en de Merbaboe gezien vanuit Klaten",daerah:"Jawa",thn:"Sekitar 1935",ket:"Pemandangan Gunung Merapi dan Merbabu dilihat dari Klaten.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:763238"},
-{id:766819,judul:"Teluk Pacitan",asli:"De baai van Patjitan",daerah:"Jawa",thn:"Sekitar 1935",ket:"Pemandangan Teluk Pacitan, Jawa Timur.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:766819"},
-{id:700914,judul:"Pemain Angklung di Ngamplang, Garut",asli:"Ankloengspelers te Ngamplang",daerah:"Jawa",thn:"1925",ket:"Anak-anak memainkan angklung di Ngamplang, Garut.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:700914"},
-{id:710960,judul:"Teras Sanatorium di Garut",asli:"Terras van het Sanatorium te Garoet",daerah:"Jawa",thn:"Sekitar 1926",ket:"Teras sanatorium (rumah perawatan) di Garut.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:710960"},
-{id:928004,judul:"Ratu Pakubuwono IX dari Surakarta",asli:"Kangdjeng Ratoe Pakoe Boewono, echtgenote van Pakoe Boewono IX",daerah:"Jawa",thn:"Sebelum 1874",ket:"Istri Pakubuwono IX, Susuhunan Surakarta.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:928004"},
-{id:902310,judul:"Keluarga Trap di Hindia Belanda",asli:"Familie Trap in Nederlands-Indië",daerah:"Jawa",thn:"Sekitar 1932",ket:"Potret keluarga Trap di Hindia Belanda.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:902310"},
-{id:912856,judul:"Pasangan Pengantin Markwat di Kutaraja",asli:"Bruidspaar Markwat te Koetaradja",daerah:"Aceh",thn:"Sekitar 1926",ket:"Pasangan pengantin Markwat di Kutaraja, Banda Aceh.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:912856"},
-{id:922124,judul:"Kuil Gigi Suci di Kandy, Ceylon",asli:"Sri Dalada Maligawa te Kandy op Ceylon",daerah:"Lainnya",thn:"Sekitar 1890",ket:"Kuil Gigi Suci Buddha di Kandy, Sri Lanka.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:922124"},
-{id:924039,judul:"Menyadap Nira di Loango, Kongo",asli:"Winning van palmwijn te Loango (Congo)",daerah:"Lainnya",thn:"1873-1876",ket:"Proses pengambilan nira aren di Loango, Kongo.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:924039"},
-{id:908464,judul:"Kapal Feri di Terusan Suez",asli:"Veerpont in het Suezkanaal",daerah:"Lainnya",thn:"Sekitar 1890",ket:"Kapal feri penyeberangan di Terusan Suez, Mesir.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:908464"},
-{id:780201,judul:"Perempuan Indo-Eropa di Padang",asli:"Indo-Europese vrouw te Padang",daerah:"Sumatera",thn:"Sekitar 1900",ket:"Potret perempuan Indo-Eropa di Padang, Sumatera Barat.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:780201"},
-{id:765204,judul:"Pria Eropa di Jepang",asli:"Europese man in Japan",daerah:"Lainnya",thn:"Sekitar 1890",ket:"Potret pria Eropa di Jepang.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:765204"},
-{id:915505,judul:"Marie Aussems di Surabaya",asli:"Marie Aussems te Soerabaja",daerah:"Jawa",thn:"1908",ket:"Potret Marie Aussems di Surabaya.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:915505"},
-{id:904178,judul:"Penyanyi Marnix di Hindia Belanda",asli:"De zogeheten Marnix zangers in Nederlands-Indië",daerah:"Jawa",thn:"Sekitar 1932",ket:"Kelompok penyanyi Marnix di Hindia Belanda.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:904178"},
-{id:692732,judul:"Mercusuar di Palembang",asli:"Baken bij Palembang",daerah:"Sumatera",thn:"1927",ket:"Mercusuar / tanda suar di dekat Palembang.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:692732"},
-{id:927260,judul:"Gunung Lawu (Foto Udara)",asli:"De Lawoe",daerah:"Jawa",thn:"Sekitar 1925",ket:"Foto udara Gunung Lawu.",link:"https://digitalcollections.universiteitleiden.nl/imagecollection-kitlv/item:927260"},
-];
-let cur='semua';
-function setFilter(f,btn){cur=f;document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filter();}
-function filter(){let q=document.getElementById('cari').value.toLowerCase();let hasil=data.filter(d=>{let okDaerah=cur==='semua'||d.daerah===cur;let okCari=(d.judul+' '+d.asli+' '+d.ket+' '+d.daerah).toLowerCase().includes(q);return okDaerah&&okCari;});document.getElementById('info').textContent='Menampilkan '+hasil.length+' foto dari '+data.length+' foto contoh. Klik foto untuk lihat detail asli di Leiden.';document.getElementById('list').innerHTML=hasil.map(d=>`<div class="card"><img src="https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%2Fitem:${d.id}/full/800,/0/default.jpg" loading="lazy" onerror="this.src='https://digitalcollections.universiteitleiden.nl/favicon.ico'"><div class="judul">${d.judul}</div><div class="sub">Judul asli (Belanda): <i>${d.asli}</i><br>Tahun: ${d.thn}<br>${d.ket}</div><div><span class="tag">📍 ${d.daerah}</span><span class="tag">🏛️ KITLV Leiden</span><span class="tag">✅ Domain Publik</span></div><a class="btn" href="${d.link}" target="_blank">Lihat Detail Asli di Leiden ↗</a></div>`).join('')||'<div class="card">Gak ketemu. Coba kata lain, misal: Garut, Ternate, gamelan</div>';}
-filter();
+var map=L.map('map').setView([-2.53,118],5);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+var marker=L.marker([-6.32,107.30]).addTo(map).bindPopup('<b>Karawang</b><br>Krawang, Jawa Barat').openPopup();
+var thn=1850;
+function gantiTahun(v){thn=v;document.getElementById('thnTxt').textContent=v;updateLink();}
+function go(lat,lng,z,btn){map.setView([lat,lng],z);marker.setLatLng([lat,lng]).bindPopup('<b>'+btn.textContent+'</b>').openPopup();document.querySelectorAll('.btns button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');updateLink();}
+function updateLink(){var c=map.getCenter();var q=document.getElementById('cari').value||'Indonesia';document.getElementById('linkOld').href='https://www.oldmapsonline.org/en/'+encodeURIComponent(q)+'#position='+c.lat.toFixed(3)+'/'+c.lng.toFixed(3)+'/'+map.getZoom()+'&year='+thn;}
+map.on('moveend',updateLink);document.getElementById('cari').addEventListener('input',updateLink);updateLink();
 </script></body></html>
